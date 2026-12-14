@@ -5,6 +5,7 @@ Requires **Java 17+** (zero external libraries or build tools).
 
 Run on telemetry and rules:
 ```
+cd C:\Users\hp\Downloads\sla-monitor\sla
 java Alerts.java sample/telemetry.csv sample/rules.json
 ```
 
@@ -53,3 +54,9 @@ Reviewing the implementation of individual components.
 Identifying potential bugs and suggesting improvements.
 
 Assisting with debugging and validating the application workflow.
+
+## For pushing in the git 
+- git status 
+- git add .
+- git commit -m "changes in the file  "
+- git push
