@@ -26,4 +26,30 @@ Alerts print to `stdout` (sorted by date, then rule id). Warnings for malformed 
 
 I used ChatGPT and Google Antigravity during the development of this project to understand the requirements, plan the implementation, identify edge cases, and improve code quality.
 
+### ChatGPT
 
+I used ChatGPT for:
+
+Understanding the problem statement and breaking it into smaller tasks.
+
+Understanding the four SLA rules: sla_breach, pct_spike, error_budget_burn, and p95_volatility.
+
+Discussing the algorithms, calculations, and expected behaviour of each rule.
+
+Identifying edge cases and designing test scenarios.
+
+Understanding errors and debugging implementation issues.
+
+Preparing project documentation and presentation explanations.
+
+### Google Antigravity
+
+I used Google Antigravity as an AI-assisted development environment for:
+
+Assisting with project implementation and code organisation.
+
+Reviewing the implementation of individual components.
+
+Identifying potential bugs and suggesting improvements.
+
+Assisting with debugging and validating the application workflow.
