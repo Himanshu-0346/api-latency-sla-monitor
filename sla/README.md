@@ -1,0 +1,29 @@
+# API Latency SLA Monitor (Java)
+
+## How to Run
+Requires **Java 17+** (zero external libraries or build tools).
+
+Run on telemetry and rules:
+```
+java Alerts.java sample/telemetry.csv sample/rules.json
+```
+
+Run tests:
+```
+javac Alerts.java AlertsTest.java && java AlertsTest
+```
+
+Alerts print to `stdout` (sorted by date, then rule id). Warnings for malformed rows, duplicate rows, or invalid rules print to `stderr`.
+
+## Key Design Decisions
+- **Calendar days, not row counts:** A window of `N` days requires a row for every one of those `N` calendar days. A missing date breaks streaks and makes trailing windows undefined.
+- **Exact decimal math (`BigDecimal`):** Avoids binary floating-point bugs (e.g., `0.1 + 0.2 + 0.3 > 0.6` in `double`). Averages are checked without division (`sum > max * N`) so repeating decimals never introduce rounding errors.
+- **Rising-edge firing:** `pct_spike`, `error_budget_burn`, and `p95_volatility` fire only on the first day the condition becomes true (when it was not true the day before), and re-arm if the condition clears.
+- **Cooldowns in `sla_breach`:** Fires when `streak == consecutive_days` and `days_since_last_fire >= cooldown_days`. A streak suppressed by cooldown does not fire later inside the same continuous breach.
+- **Fault-tolerant input parsing:** Out-of-order dates are sorted per endpoint via `TreeMap`, duplicate `(endpoint, date)` rows keep the last row with a warning, and bad CSV rows or invalid rules are skipped with warnings.
+
+## How I Used the Assistant
+
+I used ChatGPT and Google Antigravity during the development of this project to understand the requirements, plan the implementation, identify edge cases, and improve code quality.
+
+
