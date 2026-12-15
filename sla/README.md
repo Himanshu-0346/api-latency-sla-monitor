@@ -55,6 +55,8 @@ Identifying potential bugs and suggesting improvements.
 
 Assisting with debugging and validating the application workflow.
 
+## One Thing the Assistant Got Wrong & What I Changed
+- The first AI version was ~450 lines with untyped Map<String, Object> lookups, Predicate lambdas, and backward streak scanning that made it hard to follow. I simplified it to a typed Rule record and 4 linear eval... method
 ## For pushing in the git 
 - git status 
 - git add .
